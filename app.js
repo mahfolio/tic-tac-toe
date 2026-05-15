@@ -18,5 +18,6 @@ function createPlayer(marker) {
     }
     return {
         playerMarker,
+        putMarker,
     };
 }
