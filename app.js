@@ -37,18 +37,16 @@ let game = (function () {
         while (count < 9) {
             changeTurn(count);
             spot = +prompt(
-                `${currentPlayer.playerMarker}'s turn. Pick a spot ()1-9:`,
+                `${currentPlayer.playerMarker}'s turn. Pick a spot (1-9):`,
             );
-            nextPlayer.putMarker(board, spot);
+            currentPlayer.putMarker(board, spot);
             count++;
             if (foundWinner(board)) {
                 console.log(`${currentPlayer.playerMarker} wins!`);
-                break;
-            } else {
-                console.log("It's a tie!");
-                break;
+                return;
             }
         }
+        console.log("It's a tie!");
     }
 
     function changeTurn(totalMoves) {
