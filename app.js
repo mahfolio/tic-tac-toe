@@ -41,6 +41,13 @@ let game = (function () {
             );
             nextPlayer.putMarker(board, spot);
             count++;
+            if (foundWinner(board)) {
+                console.log(`${currentPlayer.playerMarker} wins!`);
+                break;
+            } else {
+                console.log("It's a tie!");
+                break;
+            }
         }
     }
 
@@ -102,5 +109,8 @@ let game = (function () {
         player1,
         player2,
         currentPlayer,
+        start,
     };
 })();
+
+game.start();
