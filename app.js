@@ -29,6 +29,21 @@ let game = (function () {
     let currentPlayer;
     let spot;
 
+    function start() {
+        player1 = createPlayer("X");
+        player2 = createPlayer("O");
+
+        let count = 0;
+        while (count < 9) {
+            changeTurn(count);
+            
+        }
+    }
+
+    function changeTurn(totalMoves) {
+        currentPlayer = totalMoves % 2 === 0 ? player1 : player2;
+    }
+
     return {
         player1,
         player2,
