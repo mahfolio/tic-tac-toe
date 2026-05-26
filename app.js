@@ -49,6 +49,16 @@ let game = (function () {
         console.log("It's a tie!");
     }
 
+    function renderUI(board) {
+        const mainElement = document.querySelector(".main");
+        // mainElement.innerHTML = "";
+        board.forEach((spot) => {
+            const spotElement = document.createElement("div");
+            spotElement.textContent = spot;
+            mainElement.append(spotElement);
+        });
+    }
+
     function changeTurn(totalMoves) {
         currentPlayer = totalMoves % 2 === 0 ? player1 : player2;
     }
@@ -104,11 +114,13 @@ let game = (function () {
     }
 
     return {
+        board,
         player1,
         player2,
         currentPlayer,
         start,
+        renderUI,
     };
 })();
 
-game.start();
+game.renderUI(game.board);
