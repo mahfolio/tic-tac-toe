@@ -1,0 +1,31 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.main {
+    max-width: 1000px;
+    height: 100vh;
+    margin: 0 auto;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgb(234, 18, 29);
+}
+
+.main .game-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.main .game-board .spot {
+    width: 150px;
+    height: 150px;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    background-color: rgb(234, 18, 29);
+    color: white;
+    cursor: pointer;
+}

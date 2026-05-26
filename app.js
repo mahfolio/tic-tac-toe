@@ -51,11 +51,13 @@ let game = (function () {
 
     function renderUI(board) {
         const mainElement = document.querySelector(".main");
+        const gameBoard = document.querySelector(".game-board");
         // mainElement.innerHTML = "";
-        board.forEach((spot) => {
-            const spotElement = document.createElement("div");
-            spotElement.textContent = spot;
-            mainElement.append(spotElement);
+        board.forEach((square) => {
+            const spot = document.createElement("div");
+            spot.textContent = square;
+            spot.classList.add("spot");
+            gameBoard.append(spot);
         });
     }
 
