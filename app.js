@@ -1,24 +1,10 @@
 function createPlayer(marker) {
-    let playerMarker = marker;
-
-    function isSpotEmpty(board, index) {
-        return index !== undefined && board[index] === null;
+    function getMarker() {
+        return marker;
     }
-    function putMarker(board, spot) {
-        let index = spot - 1;
 
-        while (!isSpotEmpty(board, index)) {
-            const newSpot = +prompt(
-                "Spot is already marked, pick a different spot (1-9):",
-            );
-            if (isNaN(newSpot) || newSpot < 1 || newSpot > 9) continue;
-            index = newSpot - 1;
-        }
-        board[index] = playerMarker;
-    }
     return {
-        playerMarker,
-        putMarker,
+        getMarker,
     };
 }
 
@@ -28,41 +14,79 @@ let game = (function () {
     let player2;
     let currentPlayer;
     let spot;
+    let isGameOver = false;
+    let mainElement = document.querySelector(".main");
+    let gameBoard = document.querySelector(".game-board");
+    let message = document.querySelector(".message");
+    let resetButton = document.querySelector(".reset-button");
 
     function start() {
         player1 = createPlayer("X");
         player2 = createPlayer("O");
+        currentPlayer = player1;
 
-        let count = 0;
-        while (count < 9) {
-            changeTurn(count);
-            spot = +prompt(
-                `${currentPlayer.playerMarker}'s turn. Pick a spot (1-9):`,
-            );
-            currentPlayer.putMarker(board, spot);
-            count++;
-            if (foundWinner(board)) {
-                console.log(`${currentPlayer.playerMarker} wins!`);
+        renderUI(board);
+        eventListeners();
+    }
+
+    function eventListeners() {
+        gameBoard.addEventListener("click", (e) => {
+            if (isGameOver) return;
+
+            if (!e.target.classList.contains("spot")) return;
+
+            const spot = parseInt(e.target.getAttribute("data-index"), 10);
+
+            if (!isSpotEmpty(board, spot)) {
+                message.textContent = "That spot is already taken. Please pick another one.";
                 return;
             }
-        }
-        console.log("It's a tie!");
+
+            placeMarker(board, spot);
+            renderUI(board);
+
+            if (foundWinner(board)) {
+                isGameOver = true;
+                message.textContent = `Player ${currentPlayer.getMarker()} wins!`;
+                return;
+            } else if (isATie()) {
+                isGameOver = true;
+                message.textContent = "It's a tie!";
+                return;
+            }
+
+            // changeTurn(board.filter((square) => square !== null).length);
+            changeTurn();
+        });
+
+        resetButton.addEventListener("click", resetGame);
     }
 
     function renderUI(board) {
-        const mainElement = document.querySelector(".main");
-        const gameBoard = document.querySelector(".game-board");
-        // mainElement.innerHTML = "";
-        board.forEach((square) => {
+        gameBoard.replaceChildren();
+        board.forEach((square, index) => {
             const spot = document.createElement("div");
             spot.textContent = square;
             spot.classList.add("spot");
+            spot.setAttribute("data-index", index);
             gameBoard.append(spot);
         });
     }
 
-    function changeTurn(totalMoves) {
-        currentPlayer = totalMoves % 2 === 0 ? player1 : player2;
+    function isSpotEmpty(board, index) {
+        return index !== undefined && board[index] === null;
+    }
+
+    // function changeTurn(totalMoves) {
+    //     currentPlayer = totalMoves % 2 === 0 ? player1 : player2;
+    // }
+
+    function changeTurn() {
+        currentPlayer = currentPlayer === player1 ? player2 : player1;
+    }
+
+    function placeMarker(board, spot) {
+        board[spot] = currentPlayer.getMarker();
     }
 
     function foundWinner(board) {
@@ -115,14 +139,25 @@ let game = (function () {
         return false;
     }
 
+    function isATie() {
+        return board.every((cell) => cell !== null);
+    }
+
+    function resetGame() {
+        board = Array(9).fill(null);
+        currentPlayer = player1;
+        isGameOver = false;
+        message.textContent = "";
+        renderUI(board);
+    }
+
     return {
         board,
         player1,
         player2,
         currentPlayer,
         start,
-        renderUI,
     };
 })();
 
-game.renderUI(game.board);
+game.start();
