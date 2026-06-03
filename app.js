@@ -33,10 +33,10 @@ let game = (function () {
         currentPlayer = player1;
 
         renderUI(board);
-        eventListeners();
+        listenToEvents();
     }
 
-    function eventListeners() {
+    function listenToEvents() {
         gameBoard.addEventListener("click", (e) => {
             if (isGameOver) return;
             if (isRoundOver) return;
