@@ -3,9 +3,12 @@ function createPlayer(marker) {
         return marker;
     }
 
+    let score = 0;
 
     return {
         getMarker,
+        getScore: () => score,
+        incrementScore: () => score++,
     };
 }
 
