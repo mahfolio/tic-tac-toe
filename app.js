@@ -15,9 +15,11 @@ let game = (function () {
     let currentPlayer;
     let spot;
     let isGameOver = false;
+    let isRoundOver = false;
+    let roundCounter = 0;
     let mainElement = document.querySelector(".main");
     let gameBoard = document.querySelector(".game-board");
-    let message = document.querySelector(".message");
+    let gameBoardMessage = document.querySelector(".message");
     let resetButton = document.querySelector(".reset-button");
 
     function start() {
@@ -32,13 +34,14 @@ let game = (function () {
     function eventListeners() {
         gameBoard.addEventListener("click", (e) => {
             if (isGameOver) return;
+            if (isRoundOver) return;
 
             if (!e.target.classList.contains("spot")) return;
 
             const spot = parseInt(e.target.getAttribute("data-index"), 10);
 
             if (!isSpotEmpty(board, spot)) {
-                message.textContent = "That spot is already taken. Please pick another one.";
+                gameBoardMessage.textContent = "That spot is already taken. Please pick another one.";
                 return;
             }
 
@@ -46,12 +49,14 @@ let game = (function () {
             renderUI(board);
 
             if (foundWinner(board)) {
-                isGameOver = true;
-                message.textContent = `Player ${currentPlayer.getMarker()} wins!`;
+                // isGameOver = true;
+                gameBoardMessage.textContent = `Player ${currentPlayer.getMarker()} wins!`;
+                handleRoundEnd(`Player ${currentPlayer.getMarker()} wins the game!`);
                 return;
             } else if (isATie()) {
-                isGameOver = true;
-                message.textContent = "It's a tie!";
+                // isGameOver = true;
+                gameBoardMessage.textContent = "It's a tie!";
+                handleRoundEnd("It's a tie! No one wins the game!");
                 return;
             }
 
@@ -147,8 +152,27 @@ let game = (function () {
         board = Array(9).fill(null);
         currentPlayer = player1;
         isGameOver = false;
-        message.textContent = "";
+        gameBoardMessage.textContent = "";
         renderUI(board);
+        roundCounter = 0;
+    }
+
+    function resetRound() {
+        board = Array(9).fill(null);
+        currentPlayer = player1;
+        isRoundOver = false;
+        renderUI(board);
+    }
+
+    function handleRoundEnd(gameEndMessage) {
+        roundCounter += 1;
+        if (roundCounter === 3) {
+            isGameOver = true;
+            gameBoardMessage.textContent = gameEndMessage + " Game over! Please reset the game to play again.";
+            return;
+        }
+        isRoundOver = true;
+        resetRound();
     }
 
     return {

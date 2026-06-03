@@ -11,7 +11,19 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 20px;
     border: 1px solid rgb(234, 18, 29);
+}
+
+.main .reset-button {
+    padding: 10px 20px;
+    margin-top: 20px;
+    font-size: 1rem;
+    background-color: rgb(234, 18, 29);
+    border-radius: 5px;
+    color: white;
+    border: none;
+    cursor: pointer;
 }
 
 .main .game-board {
@@ -29,4 +41,10 @@
     background-color: rgb(234, 18, 29);
     color: white;
     cursor: pointer;
+}
+
+.main .message {
+    font-size: 1.1rem;
+    width: 200px;
+    text-align: center;
 }
