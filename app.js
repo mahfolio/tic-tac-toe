@@ -3,6 +3,7 @@ function createPlayer(marker) {
         return marker;
     }
 
+
     return {
         getMarker,
     };
@@ -14,6 +15,7 @@ let game = (function () {
     let player2;
     let currentPlayer;
     let spot;
+
     let isGameOver = false;
     let isRoundOver = false;
     let roundCounter = 0;
@@ -152,7 +154,7 @@ let game = (function () {
         board = Array(9).fill(null);
         currentPlayer = player1;
         isGameOver = false;
-        gameBoardMessage.textContent = "";
+        gameBoardMessage.textContent = "(New messages appear here)";
         renderUI(board);
         roundCounter = 0;
     }
