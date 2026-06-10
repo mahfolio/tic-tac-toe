@@ -25,7 +25,7 @@ let game = (function () {
 
     let mainElement = document.querySelector(".main");
     let gameBoard = document.querySelector(".game-board");
-    let gameStateMessage = document.querySelector(".message");
+    let gameStateMessage = document.querySelector(".state-info");
     let resetButton = document.querySelector(".reset-button");
 
     function start() {
