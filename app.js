@@ -25,14 +25,14 @@ let game = (function () {
 
     let mainElement = document.querySelector(".main");
     let gameBoard = document.querySelector(".game-board");
-    let gameBoardMessage = document.querySelector(".message");
+    let gameStateMessage = document.querySelector(".message");
     let resetButton = document.querySelector(".reset-button");
 
     function start() {
         player1 = createPlayer("X");
         player2 = createPlayer("O");
         currentPlayer = player1;
-        gameBoardMessage.textContent = `Round ${roundCounter + 1}: Player ${currentPlayer.getMarker()}'s turn.`;
+        gameStateMessage.textContent = `Round ${roundCounter + 1}: Player ${currentPlayer.getMarker()}'s turn.`;
 
         renderUI(board);
         listenToEvents();
@@ -48,7 +48,7 @@ let game = (function () {
             const spot = parseInt(e.target.getAttribute("data-index"), 10);
 
             if (!isSpotEmpty(board, spot)) {
-                gameBoardMessage.textContent = `Round ${roundCounter + 1}: Player ${currentPlayer.getMarker()}'s turn. That spot is already taken. Please pick another one.`;
+                gameStateMessage.textContent = `Round ${roundCounter + 1}: Player ${currentPlayer.getMarker()}'s turn. That spot is already taken. Please pick another one.`;
                 return;
             }
 
@@ -57,20 +57,20 @@ let game = (function () {
 
             if (foundWinner(board)) {
                 // isGameOver = true;
-                gameBoardMessage.textContent = `Player ${currentPlayer.getMarker()} wins!`;
+                gameStateMessage.textContent = `Player ${currentPlayer.getMarker()} wins!`;
                 handleRoundEnd(`Player ${currentPlayer.getMarker()} wins the game!`);
                 // changeTurn();
                 return;
             } else if (isATie()) {
                 // isGameOver = true;
-                gameBoardMessage.textContent = "It's a tie!";
+                gameStateMessage.textContent = "It's a tie!";
                 handleRoundEnd("It's a tie! No one wins the game!");
                 return;
             }
 
             // changeTurn(board.filter((square) => square !== null).length);
             changeTurn();
-            gameBoardMessage.textContent = `Round ${roundCounter + 1}: Player ${currentPlayer.getMarker()}'s turn.`;
+            gameStateMessage.textContent = `Round ${roundCounter + 1}: Player ${currentPlayer.getMarker()}'s turn.`;
         });
 
         resetButton.addEventListener("click", resetGame);
@@ -162,7 +162,7 @@ let game = (function () {
         currentPlayer = player1;
         isGameOver = false;
         roundCounter = 0;
-        gameBoardMessage.textContent = `Round ${roundCounter + 1}: Player ${currentPlayer.getMarker()}'s turn.`;
+        gameStateMessage.textContent = `Round ${roundCounter + 1}: Player ${currentPlayer.getMarker()}'s turn.`;
         renderUI(board);
     }
 
@@ -177,7 +177,7 @@ let game = (function () {
         roundCounter += 1;
         if (roundCounter === 3) {
             isGameOver = true;
-            gameBoardMessage.textContent = gameEndMessage + " Game over! Please reset the game to play again.";
+            gameStateMessage.textContent = gameEndMessage + " Game over! Please reset the game to play again.";
             return;
         }
         isRoundOver = true;
