@@ -22,6 +22,7 @@ let game = (function () {
     let isGameOver = false;
     let isRoundOver = false;
     let roundCounter = 0;
+
     let mainElement = document.querySelector(".main");
     let gameBoard = document.querySelector(".game-board");
     let gameBoardMessage = document.querySelector(".message");
@@ -31,6 +32,7 @@ let game = (function () {
         player1 = createPlayer("X");
         player2 = createPlayer("O");
         currentPlayer = player1;
+        gameBoardMessage.textContent = `Round ${roundCounter + 1}: Player ${currentPlayer.getMarker()}'s turn.`;
 
         renderUI(board);
         listenToEvents();
@@ -46,7 +48,7 @@ let game = (function () {
             const spot = parseInt(e.target.getAttribute("data-index"), 10);
 
             if (!isSpotEmpty(board, spot)) {
-                gameBoardMessage.textContent = "That spot is already taken. Please pick another one.";
+                gameBoardMessage.textContent = `Round ${roundCounter + 1}: Player ${currentPlayer.getMarker()}'s turn. That spot is already taken. Please pick another one.`;
                 return;
             }
 
@@ -57,6 +59,7 @@ let game = (function () {
                 // isGameOver = true;
                 gameBoardMessage.textContent = `Player ${currentPlayer.getMarker()} wins!`;
                 handleRoundEnd(`Player ${currentPlayer.getMarker()} wins the game!`);
+                // changeTurn();
                 return;
             } else if (isATie()) {
                 // isGameOver = true;
@@ -67,6 +70,7 @@ let game = (function () {
 
             // changeTurn(board.filter((square) => square !== null).length);
             changeTurn();
+            gameBoardMessage.textContent = `Round ${roundCounter + 1}: Player ${currentPlayer.getMarker()}'s turn.`;
         });
 
         resetButton.addEventListener("click", resetGame);
@@ -157,14 +161,14 @@ let game = (function () {
         board = Array(9).fill(null);
         currentPlayer = player1;
         isGameOver = false;
-        gameBoardMessage.textContent = "(New messages appear here)";
-        renderUI(board);
         roundCounter = 0;
+        gameBoardMessage.textContent = `Round ${roundCounter + 1}: Player ${currentPlayer.getMarker()}'s turn.`;
+        renderUI(board);
     }
 
     function resetRound() {
         board = Array(9).fill(null);
-        currentPlayer = player1;
+        // currentPlayer = player1;
         isRoundOver = false;
         renderUI(board);
     }
