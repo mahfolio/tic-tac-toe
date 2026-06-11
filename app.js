@@ -26,6 +26,7 @@ let game = (function () {
     let mainElement = document.querySelector(".main");
     let gameBoard = document.querySelector(".game-board");
     let gameStateMessage = document.querySelector(".state-info");
+    let gameResultMessage = document.querySelector(".result-info");
     let resetButton = document.querySelector(".reset-button");
 
     function start() {
@@ -57,13 +58,13 @@ let game = (function () {
 
             if (foundWinner(board)) {
                 // isGameOver = true;
-                gameStateMessage.textContent = `Player ${currentPlayer.getMarker()} wins!`;
+                gameResultMessage.textContent = `Player ${currentPlayer.getMarker()} wins!`;
                 handleRoundEnd(`Player ${currentPlayer.getMarker()} wins the game!`);
                 // changeTurn();
                 return;
             } else if (isATie()) {
                 // isGameOver = true;
-                gameStateMessage.textContent = "It's a tie!";
+                gameResultMessage.textContent = "It's a tie!";
                 handleRoundEnd("It's a tie! No one wins the game!");
                 return;
             }
@@ -163,6 +164,7 @@ let game = (function () {
         isGameOver = false;
         roundCounter = 0;
         gameStateMessage.textContent = `Round ${roundCounter + 1}: Player ${currentPlayer.getMarker()}'s turn.`;
+        gameResultMessage.textContent = "";
         renderUI(board);
     }
 
@@ -177,10 +179,11 @@ let game = (function () {
         roundCounter += 1;
         if (roundCounter === 3) {
             isGameOver = true;
-            gameStateMessage.textContent = gameEndMessage + " Game over! Please reset the game to play again.";
+            gameResultMessage.textContent = gameEndMessage + " Game over! Please reset the game to play again.";
             return;
         }
         isRoundOver = true;
+        gameStateMessage.textContent = `Round ${roundCounter + 1}: Player ${currentPlayer.getMarker()}'s turn.`;
         resetRound();
     }
 
