@@ -9,6 +9,7 @@ function createPlayer(marker) {
         getMarker,
         getScore: () => score,
         incrementScore: () => score++,
+        resetScore: () => score = 0,
     };
 }
 
@@ -18,6 +19,7 @@ let game = (function () {
     let player2;
     let currentPlayer;
     let spot;
+    let winner;
 
     let isGameOver = false;
     let isRoundOver = false;
@@ -57,19 +59,18 @@ let game = (function () {
             renderUI(board);
 
             if (foundWinner(board)) {
-                // isGameOver = true;
-                gameResultMessage.textContent = `Player ${currentPlayer.getMarker()} wins!`;
+                currentPlayer.incrementScore();
+                gameResultMessage.textContent = `Player ${currentPlayer.getMarker()} wins! Score: Player ${currentPlayer.getMarker()} ${currentPlayer.getScore()}`;
                 handleRoundEnd(`Player ${currentPlayer.getMarker()} wins the game!`);
-                // changeTurn();
                 return;
             } else if (isATie()) {
-                // isGameOver = true;
-                gameResultMessage.textContent = "It's a tie!";
+                gameResultMessage.textContent = `It's a tie! Score: Player X ${player1.getScore()} - Player O ${player2.getScore()}`;
+                // changeTurn();
                 handleRoundEnd("It's a tie! No one wins the game!");
                 return;
             }
 
-            // changeTurn(board.filter((square) => square !== null).length);
+            // // changeTurn(board.filter((square) => square !== null).length);
             changeTurn();
             gameStateMessage.textContent = `Round ${roundCounter + 1}: Player ${currentPlayer.getMarker()}'s turn.`;
         });
@@ -160,6 +161,8 @@ let game = (function () {
 
     function resetGame() {
         board = Array(9).fill(null);
+        player1.resetScore();
+        player2.resetScore();
         currentPlayer = player1;
         isGameOver = false;
         roundCounter = 0;
@@ -178,13 +181,22 @@ let game = (function () {
     function handleRoundEnd(gameEndMessage) {
         roundCounter += 1;
         if (roundCounter === 3) {
+            declareWinner();
             isGameOver = true;
-            gameResultMessage.textContent = gameEndMessage + " Game over! Please reset the game to play again.";
             return;
         }
         isRoundOver = true;
         gameStateMessage.textContent = `Round ${roundCounter + 1}: Player ${currentPlayer.getMarker()}'s turn.`;
         resetRound();
+    }
+
+    function declareWinner() {
+        winner = player1.getScore() > player2.getScore() ? player1 : player2.getScore() > player1.getScore() ? player2 : null;
+        if (winner) {
+            gameResultMessage.textContent = `Player ${winner.getMarker()} wins the game with a score of ${winner.getScore()}! Game over! Please reset the game to play again.`;
+        } else {
+            gameResultMessage.textContent = `The game is a tie with both players scoring ${player1.getScore()}! Game over! Please reset the game to play again.`;
+        }
     }
 
     return {
