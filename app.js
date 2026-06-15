@@ -65,7 +65,7 @@ let game = (function () {
                 return;
             } else if (isATie()) {
                 gameResultMessage.textContent = `It's a tie! Score: Player X ${player1.getScore()} - Player O ${player2.getScore()}`;
-                // changeTurn();
+                changeTurn();
                 handleRoundEnd("It's a tie! No one wins the game!");
                 return;
             }
