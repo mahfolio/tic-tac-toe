@@ -187,6 +187,7 @@ let game = (function () {
         roundCounter += 1;
         if (roundCounter === 3) {
             declareWinner();
+            gameStateMessage.textContent = `Rounds are over!`;
             isGameOver = true;
             return;
         }
