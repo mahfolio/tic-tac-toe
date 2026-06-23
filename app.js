@@ -62,7 +62,7 @@ let game = (function () {
             if (foundWinner(board)) {
                 currentPlayer.incrementScore();
                 roundWinnerMessage.textContent = `Player ${currentPlayer.getMarker()} wins!`;
-                gameScoreMessage.textContent = `Score: Player ${currentPlayer.getMarker()} ${currentPlayer.getScore()}`;
+                gameScoreMessage.textContent = `Score: Player ${currentPlayer.getMarker()} ${currentPlayer.getScore()} - Player ${currentPlayer === player1 ? player2.getMarker() : player1.getMarker()} ${currentPlayer === player1 ? player2.getScore() : player1.getScore()}`;
                 handleRoundEnd(`Player ${currentPlayer.getMarker()} wins the game!`);
                 return;
             } else if (isATie()) {
