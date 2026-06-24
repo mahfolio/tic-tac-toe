@@ -29,15 +29,16 @@
 .main .game-board {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
+    gap: clamp(4px, 1vw, 8px);
+    width: min(90vw, 450px);
 }
 
 .main .game-board .spot {
-    width: 150px;
-    height: 150px;
+    width:  100%; /* Fill the column — let the GRID control width */
+    aspect-ratio: 1/1; /* THE KEY: always a perfect square, auto-height */
     display: grid;
     place-items: center;
-    font-size: 2rem;
+    font-size: clamp(1.2rem, 6vw, 2.5rem);
     background-color: rgb(234, 18, 29);
     color: white;
     cursor: pointer;
