@@ -86,7 +86,9 @@ let game = (function () {
         gameBoard.replaceChildren();
         board.forEach((square, index) => {
             const spot = document.createElement("div");
-            spot.textContent = square;
+            const marker = document.createElement("span");
+            marker.textContent = square;
+            spot.appendChild(marker);
             spot.classList.add("spot");
             spot.setAttribute("data-index", index);
             gameBoard.append(spot);

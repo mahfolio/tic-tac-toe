@@ -35,13 +35,19 @@
 
 .main .game-board .spot {
     width:  100%; /* Fill the column — let the GRID control width */
-    aspect-ratio: 1/1; /* THE KEY: always a perfect square, auto-height */
+    aspect-ratio: 1/1; /* Always a perfect square, auto-height */
+    container-type: inline-size;
     display: grid;
     place-items: center;
     font-size: clamp(1.2rem, 6vw, 2.5rem);
     background-color: rgb(234, 18, 29);
     color: white;
     cursor: pointer;
+}
+
+.main .game-board .spot span {
+    font-size: 70cqi;
+    line-height: 1;
 }
 
 .main .message {
