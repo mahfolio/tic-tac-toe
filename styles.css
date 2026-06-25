@@ -50,8 +50,8 @@
     line-height: 1;
 }
 
-.main .message {
-    font-size: 1.1rem;
-    width: 200px;
+.main .info {
+    font-size: clamp(1.00rem, calc(0.847rem + 0.763vw), 1.56rem);
+    padding: 0.6em 1.5em;
     text-align: center;
 }
